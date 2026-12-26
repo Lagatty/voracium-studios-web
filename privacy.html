@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — Voracium Studios SpA</title>
+  <meta
+    name="description"
+    content="Política de Privacidad de las aplicaciones móviles publicadas por Voracium Studios SpA en Google Play, incluyendo información sobre Google AdMob y contacto directo."
+  />
+  <meta name="theme-color" content="#0b0d12" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS vía CDN (sin dependencias de build, listo para GitHub Pages) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#0b0d12',
+            surface: '#12161f',
+            surfaceAlt: '#0e1118',
+            surfaceHover: '#171c28',
+            line: 'rgba(255, 255, 255, 0.08)',
+            lineStrong: 'rgba(255, 255, 255, 0.16)',
+            ink: '#f1f5f9',
+            inkMuted: '#94a3b8',
+            inkDim: '#64748b',
+            accent: '#38bdf8',
+            accentHover: '#7dd3fc',
+          },
+          fontFamily: {
+            display: ['"Outfit"', 'sans-serif'],
+            sans: ['"DM Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #0b0d12;
+      color: #f1f5f9;
+      font-family: 'DM Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .text-balance {
+      text-wrap: balance;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink selection:bg-accent/25 selection:text-ink">
+
+  <!-- Navbar limpia y consistente con index.html -->
+  <header class="sticky top-0 z-50 h-16 border-b border-line bg-canvas/85 backdrop-blur-md">
+    <div class="mx-auto flex h-full max-w-4xl items-center justify-between gap-6 px-5 sm:px-8">
+      <a
+        href="index.html"
+        class="font-display text-lg font-semibold tracking-tight text-ink whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+      >
+        Voracium Studios SpA
+      </a>
+
+      <div class="flex items-center gap-4 shrink-0">
+        <a
+          href="index.html"
+          class="hidden text-sm font-medium text-inkMuted transition-colors hover:text-ink sm:inline whitespace-nowrap shrink-0"
+          data-i18n="nav.home"
+        >
+          Volver al inicio
+        </a>
+
+        <div
+          class="inline-flex items-center rounded-md border border-line bg-surface p-0.5 text-xs font-medium"
+          role="group"
+          aria-label="Selector de idioma"
+        >
+          <button
+            type="button"
+            data-lang-btn="es"
+            aria-pressed="true"
+            class="min-h-[30px] rounded px-2.5 py-1 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            ES
+          </button>
+          <button
+            type="button"
+            data-lang-btn="en"
+            aria-pressed="false"
+            class="min-h-[30px] rounded px-2.5 py-1 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            EN
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20">
+    <!-- Encabezado del documento -->
+    <div class="border-b border-line pb-10">
+      <a
+        href="index.html"
+        class="mb-6 inline-flex items-center gap-1.5 text-xs font-medium text-accent transition-colors hover:text-accentHover sm:hidden"
+      >
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5" /><path d="m12 19-7-7 7-7" />
+        </svg>
+        <span data-i18n="nav.home">Volver al inicio</span>
+      </a>
+
+      <p class="text-xs font-medium tracking-wide text-accent" data-i18n="meta.kicker">
+        Documento legal · Aplicaciones móviles y Google Play
+      </p>
+      <h1 class="mt-3 text-balance font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl" data-i18n="meta.title">
+        Política de Privacidad
+      </h1>
+      <p class="mt-4 text-sm text-inkMuted">
+        <span data-i18n="meta.updatedLabel">Última actualización:</span>
+        <span class="font-mono text-ink"> 2026</span>
+        <span aria-hidden="true" class="mx-2 text-inkDim">·</span>
+        <span>Voracium Studios SpA, Viña del Mar, Chile</span>
+      </p>
+    </div>
+
+    <!-- Contenido en Español -->
+    <article id="policy-es" class="mt-10 space-y-10 text-[15px] leading-[1.72] text-inkMuted">
+      <section>
+        <h2 class="font-display text-xl font-semibold text-ink">1. Identificación del responsable</h2>
+        <p class="mt-3">
+          La presente Política de Privacidad regula el tratamiento de información en las aplicaciones móviles desarrolladas y publicadas por <strong class="font-medium text-ink">Voracium Studios SpA</strong>, sociedad legalmente constituida en Chile, con domicilio comercial en <strong class="font-medium text-ink">Villanelo 180, Oficina 606, Viña del Mar, Región de Valparaíso, Chile</strong>, disponibles a través de Google Play Store y otras plataformas digitales autorizadas.
+        </p>
+        <p class="mt-3">
+          Al instalar, acceder o utilizar cualquiera de nuestras aplicaciones, el usuario acepta las prácticas descritas en este documento.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-xl font-semibold text-ink">2. Información que recopilamos</h2>
+        <p class="mt-3">
+          Nuestras aplicaciones no exigen la creación de una cuenta ni solicitan de forma directa datos personales identificables (como nombre completo, dirección física, RUT o número telefónico), salvo que una función específica lo indique expresamente y cuente con la acción voluntaria del usuario.
+        </p>
+        <p class="mt-3">
+          Sin embargo, con fines técnicos de funcionamiento, diagnóstico y publicidad, las aplicaciones pueden procesar automáticamente información básica no directamente identificable, tales como:
+        </p>
+        <ul class="mt-3 list-disc space-y-1.5 pl-6">
+          <li>Datos técnicos del dispositivo (modelo, versión del sistema operativo Android, idioma y configuración regional).</li>
+          <li>Registros de diagnóstico, fallos de aplicación (crash logs) y métricas básicas de rendimiento para mejorar la estabilidad.</li>
+          <li>Identificadores publicitarios del dispositivo (como el ID de publicidad de Google / Advertising ID), administrados según la configuración de privacidad del propio usuario.</li>
+          <li>Dirección IP aproximada derivada únicamente para geolocalización general (país o región) en servicios de publicidad y cumplimiento legal.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="font-display text-xl font-semibold text-ink">3. Servicios de terceros y Google AdMob</h2>
+        <p class="mt-3">
+          Algunas de nuestras aplicaciones gratuitas muestran anuncios proporcionados por <strong class="font-medium text-ink">Google AdMob</strong> (un servicio de publicidad de Google LLC). Google AdMob y sus socios pueden utilizar identificadores de dispositivo, cookies o tecnologías equivalentes para mostrar anuncios relevantes o no personalizados, limitar la frecuencia de exhibición, detectar fraude y medir el rendimiento publicitario.
+        </p>
+        <p class="mt-3">
+          Además, las aplicaciones distribuidas en Google Play pueden integrar servicios estándar del ecosistema Android, como <strong class="font-medium text-ink">Google Play Services</strong>, cuya recopilación de datos técnicos se rige por las políticas propias de Google.
+        </p>
+        <p class="mt-3">
+          Puedes revisar cómo Google utiliza y protege los datos en los siguientes enlaces oficiales:
+        </p>
+        <ul class="mt-3 list-disc space-y-1.5 pl-6">
+          <li>
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-accent underline underline-offset-4 hover:text-accentHover">
+              Política de Privacidad de Google
+            </a>
+          </li>
+          <li>
+            <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer" class="text-accent underline underline-offset-4 hover:text-accentHover">
+              Cómo usa Google la información en aplicaciones que utilizan AdMob
+            </a>
+          </li>
+        </ul>
+        <p class="mt-3">
+          El usuario puede restablecer o desactivar la personalización del ID de publicidad en cualquier momento desde los ajustes de su dispositivo Android (<span class="text-ink">Ajustes &gt; Google &gt; Anuncios</span> o equivalente según la versión del sistema).
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-xl font-semibold text-ink">4. Finalidad y conservación de los datos</h2>
+        <p class="mt-3">
+          La información técnica y publicitaria se utiliza exclusivamente para operar las aplicaciones, corregir errores, analizar el rendimiento general, financiar aplicaciones gratuitas mediante publicidad y cumplir obligaciones legales aplicables. Voracium Studios SpA no vende ni comercializa datos personales de sus usuarios.
+        </p>
+        <p class="mt-3">
+          Los datos procesados por proveedores externos (como Google AdMob o Google Play) se conservan conforme a los períodos y políticas de retención definidos por cada plataforma. Si nos contactas por correo electrónico, tu mensaje se conservará únicamente durante el tiempo necesario para responder tu solicitud.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-xl font-semibold text-ink">5. Seguridad</h2>
+        <p class="mt-3">
+          Aplicamos medidas técnicas razonables para proteger la información transmitida o almacenada durante el uso de nuestras aplicaciones, incluyendo el uso de comunicaciones cifradas (HTTPS/TLS) cuando corresponda. No obstante, ningún método de transmisión por Internet o almacenamiento electrónico es completamente infalible.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-xl font-semibold text-ink">6. Privacidad de menores</h2>
+        <p class="mt-3">
+          Nuestras aplicaciones no están dirigidas a menores de 13 años (o la edad mínima establecida por la legislación aplicable en cada país) sin la supervisión y autorización correspondiente de sus padres o tutores legales. Si consideras que un menor ha proporcionado datos personales por error, contáctanos para gestionar su eliminación inmediata.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-xl font-semibold text-ink">7. Derechos del usuario y eliminación de datos</h2>
+        <p class="mt-3">
+          De acuerdo con la normativa vigente sobre protección de datos personales en Chile y estándares internacionales aplicables, puedes solicitar información, rectificación o eliminación de cualquier dato personal que nos hayas proporcionado directamente (por ejemplo, al escribirnos por correo), así como revocar consentimientos publicitarios desde la configuración de tu dispositivo o mediante los diálogos de consentimiento dentro de la app cuando estén habilitados.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-xl font-semibold text-ink">8. Cambios a esta política</h2>
+        <p class="mt-3">
+          Voracium Studios SpA puede actualizar esta Política de Privacidad periódicamente para reflejar mejoras técnicas, nuevas funcionalidades o requisitos legales y de las tiendas de aplicaciones. Cualquier modificación será publicada en esta misma página con la fecha de actualización correspondiente.
+        </p>
+      </section>
+
+      <section class="border-t border-line pt-8">
+        <h2 class="font-display text-xl font-semibold text-ink">9. Contacto</h2>
+        <p class="mt-3">
+          Si tienes preguntas, inquietudes o solicitudes relacionadas con esta Política de Privacidad o el tratamiento de datos en nuestras aplicaciones, puedes comunicarte directamente con nosotros:
+        </p>
+        <dl class="mt-5 space-y-2 text-sm">
+          <div>
+            <dt class="inline font-medium text-ink">Razón Social:</dt>
+            <dd class="inline"> Voracium Studios SpA</dd>
+          </div>
+          <div>
+            <dt class="inline font-medium text-ink">Dirección:</dt>
+            <dd class="inline"> Villanelo 180, Oficina 606, Viña del Mar, Región de Valparaíso, Chile</dd>
+          </div>
+          <div>
+            <dt class="inline font-medium text-ink">Correo:</dt>
+            <dd class="inline">
+              <a href="mailto:contacto@voraciumstudios.cl" class="font-mono text-accent hover:text-accentHover">
+                contacto@voraciumstudios.cl
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </article>
+
+    <!-- Contenido en Inglés -->
+    <article id="policy-en" class="mt-10 hidden space-y-10 text-[15px] leading-[1.72] text-inkMuted">
+      <section>
+        <h2 class="font-display text-xl font-semibold text-ink">1. Data Controller</h2>
+        <p class="mt-3">
+          This Privacy Policy governs how information is handled across mobile applications developed and published by <strong class="font-medium text-ink">Voracium Studios SpA</strong>, a company legally incorporated in Chile with its business address at <strong class="font-medium text-ink">Villanelo 180, Oficina 606, Viña del Mar, Valparaíso Region, Chile</strong>, distributed through Google Play Store and other authorized platforms.
+        </p>
+        <p class="mt-3">
+          By installing, accessing, or using any of our applications, you agree to the practices outlined in this policy.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-xl font-semibold text-ink">2. Information We Collect</h2>
+        <p class="mt-3">
+          Our apps do not require creating an account and do not directly request personally identifiable information (such as full name, physical address, or phone number), unless a specific feature explicitly states so and relies on your voluntary input.
+        </p>
+        <p class="mt-3">
+          For technical operation, diagnostics, and advertising purposes, our apps may automatically process basic non-directly-identifying technical data, such as:
+        </p>
+        <ul class="mt-3 list-disc space-y-1.5 pl-6">
+          <li>Device technical details (model, Android OS version, language, and regional settings).</li>
+          <li>Diagnostic records, crash logs, and basic performance metrics used to improve stability.</li>
+          <li>Device advertising identifiers (such as the Google Advertising ID), controlled according to your device privacy settings.</li>
+          <li>Approximate IP address used strictly for general region/country-level advertising delivery and legal compliance.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="font-display text-xl font-semibold text-ink">3. Third-Party Services &amp; Google AdMob</h2>
+        <p class="mt-3">
+          Some of our free applications display advertisements served by <strong class="font-medium text-ink">Google AdMob</strong> (an advertising service provided by Google LLC). Google AdMob and its partners may use device identifiers, cookies, or comparable technologies to deliver personalized or non-personalized ads, cap ad frequency, detect fraud, and measure ad performance.
+        </p>
+        <p class="mt-3">
+          Additionally, apps distributed on Google Play may rely on standard Android ecosystem services such as <strong class="font-medium text-ink">Google Play Services</strong>, whose technical data handling is governed by Google's own privacy terms.
+        </p>
+        <p class="mt-3">
+          You can review how Google handles and protects data in the official documents below:
+        </p>
+        <ul class="mt-3 list-disc space-y-1.5 pl-6">
+          <li>
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-accent underline underline-offset-4 hover:text-accentHover">
+              Google Privacy Policy
+            </a>
+          </li>
+          <li>
+            <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer" class="text-accent underline underline-offset-4 hover:text-accentHover">
+              How Google uses information in apps that use AdMob
+            </a>
+          </li>
+        </ul>
+        <p class="mt-3">
+          You can reset your Advertising ID or opt out of personalized advertising at any time through your Android device settings (<span class="text-ink">Settings &gt; Google &gt; Ads</span> or equivalent depending on your OS version).
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-xl font-semibold text-ink">4. Purpose &amp; Data Retention</h2>
+        <p class="mt-3">
+          Technical and advertising data are used solely to operate our apps, diagnose errors, evaluate general performance, support free apps via advertising, and meet applicable legal obligations. Voracium Studios SpA does not sell users' personal data.
+        </p>
+        <p class="mt-3">
+          Data processed by third-party providers (such as Google AdMob or Google Play) is retained according to each platform's own retention policies. If you contact us by email, your message is kept only as long as needed to address your request.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-xl font-semibold text-ink">5. Security</h2>
+        <p class="mt-3">
+          We apply reasonable technical measures to protect data transmitted or processed during the use of our applications, including encrypted communications (HTTPS/TLS) where applicable. However, no method of electronic transmission or storage is completely infallible.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-xl font-semibold text-ink">6. Children's Privacy</h2>
+        <p class="mt-3">
+          Our applications are not directed toward children under 13 (or the minimum age required by applicable local law) without parental or legal guardian consent. If you believe a child has submitted personal data in error, please contact us so we can promptly remove it.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-xl font-semibold text-ink">7. User Rights &amp; Data Deletion</h2>
+        <p class="mt-3">
+          In accordance with Chilean personal data protection laws and applicable international standards, you may request access, correction, or deletion of any personal data you have provided to us directly (for example, via email), and revoke advertising consent through your device settings or in-app consent prompts where available.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-xl font-semibold text-ink">8. Updates to This Policy</h2>
+        <p class="mt-3">
+          Voracium Studios SpA may update this Privacy Policy periodically to reflect technical improvements, new features, or legal and app store requirements. Any updates will be published on this page with the revised effective date.
+        </p>
+      </section>
+
+      <section class="border-t border-line pt-8">
+        <h2 class="font-display text-xl font-semibold text-ink">9. Contact</h2>
+        <p class="mt-3">
+          If you have questions, concerns, or requests regarding this Privacy Policy or data handling in our applications, please contact us directly:
+        </p>
+        <dl class="mt-5 space-y-2 text-sm">
+          <div>
+            <dt class="inline font-medium text-ink">Legal Name:</dt>
+            <dd class="inline"> Voracium Studios SpA</dd>
+          </div>
+          <div>
+            <dt class="inline font-medium text-ink">Address:</dt>
+            <dd class="inline"> Villanelo 180, Oficina 606, Viña del Mar, Valparaíso Region, Chile</dd>
+          </div>
+          <div>
+            <dt class="inline font-medium text-ink">Email:</dt>
+            <dd class="inline">
+              <a href="mailto:contacto@voraciumstudios.cl" class="font-mono text-accent hover:text-accentHover">
+                contacto@voraciumstudios.cl
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </article>
+
+    <!-- Acción rápida de retorno -->
+    <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8">
+      <a
+        href="index.html"
+        class="inline-flex min-h-[42px] items-center gap-2 rounded-md border border-lineStrong bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-ink/40 hover:bg-surfaceHover whitespace-nowrap shrink-0"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5" /><path d="m12 19-7-7 7-7" />
+        </svg>
+        <span data-i18n="nav.home">Volver al inicio</span>
+      </a>
+      <button
+        type="button"
+        id="privacy-copy-btn"
+        class="inline-flex min-h-[42px] items-center gap-2 rounded-md border border-line px-4 py-2 text-xs font-medium text-inkMuted transition-colors hover:border-lineStrong hover:text-ink whitespace-nowrap shrink-0"
+        data-i18n="contact.copyEmail"
+      >
+        Copiar correo
+      </button>
+    </div>
+  </main>
+
+  <footer class="border-t border-line bg-surfaceAlt py-8">
+    <div class="mx-auto flex max-w-4xl flex-col items-start justify-between gap-4 px-5 text-sm text-inkMuted sm:flex-row sm:items-center sm:px-8">
+      <p data-i18n="footer.copy">© 2026 Voracium Studios SpA. Todos los derechos reservados.</p>
+      <a href="mailto:contacto@voraciumstudios.cl" class="hover:text-ink transition-colors">
+        contacto@voraciumstudios.cl
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const uiCopy = {
+        es: {
+          title: 'Política de Privacidad — Voracium Studios SpA',
+          'nav.home': 'Volver al inicio',
+          'meta.kicker': 'Documento legal · Aplicaciones móviles y Google Play',
+          'meta.title': 'Política de Privacidad',
+          'meta.updatedLabel': 'Última actualización:',
+          'contact.copyEmail': 'Copiar correo',
+          'contact.copied': 'Correo copiado',
+          'footer.copy': '© 2026 Voracium Studios SpA. Todos los derechos reservados.',
+        },
+        en: {
+          title: 'Privacy Policy — Voracium Studios SpA',
+          'nav.home': 'Back to home',
+          'meta.kicker': 'Legal document · Mobile apps & Google Play',
+          'meta.title': 'Privacy Policy',
+          'meta.updatedLabel': 'Last updated:',
+          'contact.copyEmail': 'Copy email',
+          'contact.copied': 'Email copied',
+          'footer.copy': '© 2026 Voracium Studios SpA. All rights reserved.',
+        },
+      };
+
+      let currentLang = 'es';
+      try {
+        const saved = localStorage.getItem('voracium_lang');
+        if (saved === 'en' || saved === 'es') currentLang = saved;
+      } catch (e) {
+        // ignore
+      }
+
+      const policyEs = document.getElementById('policy-es');
+      const policyEn = document.getElementById('policy-en');
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        const dict = uiCopy[lang] || uiCopy.es;
+        document.documentElement.lang = lang;
+        document.title = dict.title;
+
+        policyEs.classList.toggle('hidden', lang !== 'es');
+        policyEn.classList.toggle('hidden', lang !== 'en');
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+          const active = btn.getAttribute('data-lang-btn') === lang;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          if (active) {
+            btn.classList.add('bg-accent', 'text-[#0b0d12]');
+            btn.classList.remove('text-inkMuted', 'hover:text-ink');
+          } else {
+            btn.classList.remove('bg-accent', 'text-[#0b0d12]');
+            btn.classList.add('text-inkMuted', 'hover:text-ink');
+          }
+        });
+
+        try {
+          localStorage.setItem('voracium_lang', lang);
+        } catch (e) {
+          // ignore
+        }
+      }
+
+      document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLanguage(btn.getAttribute('data-lang-btn'));
+        });
+      });
+
+      const copyBtn = document.getElementById('privacy-copy-btn');
+      let timer = null;
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          const email = 'contacto@voraciumstudios.cl';
+          const done = function () {
+            copyBtn.textContent = uiCopy[currentLang]['contact.copied'];
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+              copyBtn.textContent = uiCopy[currentLang]['contact.copyEmail'];
+            }, 2200);
+          };
+          const fallback = function () {
+            const ta = document.createElement('textarea');
+            ta.value = email;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(done).catch(fallback);
+          } else {
+            fallback();
+          }
+        });
+      }
+
+      applyLanguage(currentLang);
+    })();
+  </script>
+</body>
+</html>

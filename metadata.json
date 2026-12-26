@@ -1,0 +1,6 @@
+{
+  "name": "Voracium Studios SpA",
+  "description": "Sitio web oficial de Voracium Studios SpA — estudio independiente de videojuegos, realidad virtual y software a medida en Viña del Mar, Chile.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

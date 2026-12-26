@@ -1,0 +1,1664 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voracium Studios SpA — Videojuegos, VR y Software a Medida</title>
+  <meta
+    name="description"
+    content="Voracium Studios SpA es un estudio independiente en Viña del Mar, Chile dedicado al desarrollo de videojuegos, experiencias en realidad virtual (VR), aplicaciones móviles y software a medida."
+  />
+  <meta property="og:title" content="Voracium Studios SpA — Videojuegos, VR y Software a Medida" />
+  <meta
+    property="og:description"
+    content="Estudio independiente en Chile creando productos interactivos propios, simulación en tiempo real y soluciones tecnológicas bajo demanda."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0b0d12" />
+
+  <!-- Tipografías Google Fonts: Outfit (display), DM Sans (cuerpo), JetBrains Mono (datos/tabulares) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS vía CDN (sin dependencias de build, listo para GitHub Pages) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#0b0d12',
+            surface: '#12161f',
+            surfaceAlt: '#0e1118',
+            surfaceHover: '#171c28',
+            line: 'rgba(255, 255, 255, 0.08)',
+            lineStrong: 'rgba(255, 255, 255, 0.16)',
+            ink: '#f1f5f9',
+            inkMuted: '#94a3b8',
+            inkDim: '#64748b',
+            accent: '#38bdf8',
+            accentHover: '#7dd3fc',
+          },
+          fontFamily: {
+            display: ['"Outfit"', 'sans-serif'],
+            sans: ['"DM Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #0b0d12;
+      color: #f1f5f9;
+      font-family: 'DM Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* Compensación óptica en modo oscuro y balance tipográfico */
+    .text-balance {
+      text-wrap: balance;
+    }
+
+    /* Animaciones suaves de aparición al hacer scroll (solo transform/opacity) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Fallback visual estilizado cuando una imagen no esté disponible */
+    .media-frame {
+      position: relative;
+      background: radial-gradient(circle at 75% 25%, rgba(56, 189, 248, 0.12), transparent 55%),
+                  linear-gradient(145deg, #151b27 0%, #0e1219 100%);
+    }
+
+    .media-frame img {
+      transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), opacity 250ms ease;
+    }
+
+    .project-card:hover .media-frame:not([data-pixel-fx]) img {
+      transform: scale(1.03);
+    }
+
+    /* Canvas de efecto pixelado (borde nítido sin desenfoque bilinear) */
+    .pixel-fx-canvas {
+      image-rendering: -moz-crisp-edges;
+      image-rendering: pixelated;
+    }
+
+    /* Estilo discreto para enlaces de navegación con subrayado al hover */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 1px;
+      background-color: #38bdf8;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    /* Evita resaltado de scrollbar horizontal accidental */
+    main, header, footer {
+      overflow-x: clip;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink selection:bg-accent/25 selection:text-ink">
+
+  <!-- =========================================================
+       NAVBAR (Sticky, 3 zonas limpias: Marca / Enlaces / Idioma)
+       ========================================================= -->
+  <header
+    id="site-header"
+    class="sticky top-0 z-50 h-16 border-b border-line bg-canvas/85 backdrop-blur-md transition-colors duration-200"
+  >
+    <div class="mx-auto flex h-full max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
+      <!-- Zona 1: Wordmark limpio de una sola línea -->
+      <a
+        href="#inicio"
+        class="font-display text-lg font-semibold tracking-tight text-ink whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas rounded-sm"
+      >
+        Voracium Studios SpA
+      </a>
+
+      <!-- Zona 2: Enlaces de navegación desktop -->
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-7 text-sm font-medium text-inkMuted">
+        <a href="#juegos" class="nav-link hover:text-ink transition-colors whitespace-nowrap shrink-0" data-i18n="nav.games">Juegos</a>
+        <a href="#software" class="nav-link hover:text-ink transition-colors whitespace-nowrap shrink-0" data-i18n="nav.software">Apps</a>
+        <a href="#servicios" class="nav-link hover:text-ink transition-colors whitespace-nowrap shrink-0" data-i18n="nav.services">Servicios</a>
+        <a href="#nosotros" class="nav-link hover:text-ink transition-colors whitespace-nowrap shrink-0" data-i18n="nav.about">Nosotros</a>
+        <a href="#contacto" class="nav-link hover:text-ink transition-colors whitespace-nowrap shrink-0" data-i18n="nav.contact">Contacto</a>
+      </nav>
+
+      <!-- Zona 3: Selector de idioma ES / EN + menú móvil -->
+      <div class="flex items-center gap-3 shrink-0">
+        <div
+          class="inline-flex items-center rounded-md border border-line bg-surface p-0.5 text-xs font-medium"
+          role="group"
+          aria-label="Selector de idioma"
+        >
+          <button
+            type="button"
+            id="lang-es"
+            data-lang-btn="es"
+            aria-pressed="true"
+            class="min-h-[30px] rounded px-2.5 py-1 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            ES
+          </button>
+          <button
+            type="button"
+            id="lang-en"
+            data-lang-btn="en"
+            aria-pressed="false"
+            class="min-h-[30px] rounded px-2.5 py-1 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            EN
+          </button>
+        </div>
+
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Abrir menú"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line text-inkMuted hover:text-ink hover:border-lineStrong transition-colors md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          <svg id="menu-icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg id="menu-icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú desplegable móvil -->
+    <div id="mobile-menu" class="hidden border-b border-line bg-canvas md:hidden">
+      <nav aria-label="Navegación móvil" class="mx-auto flex max-w-6xl flex-col px-5 py-4">
+        <a href="#juegos" class="mobile-nav-link flex min-h-[44px] items-center border-b border-line/60 text-sm font-medium text-inkMuted hover:text-ink" data-i18n="nav.games">Juegos</a>
+        <a href="#software" class="mobile-nav-link flex min-h-[44px] items-center border-b border-line/60 text-sm font-medium text-inkMuted hover:text-ink" data-i18n="nav.software">Apps</a>
+        <a href="#servicios" class="mobile-nav-link flex min-h-[44px] items-center border-b border-line/60 text-sm font-medium text-inkMuted hover:text-ink" data-i18n="nav.services">Servicios</a>
+        <a href="#nosotros" class="mobile-nav-link flex min-h-[44px] items-center border-b border-line/60 text-sm font-medium text-inkMuted hover:text-ink" data-i18n="nav.about">Nosotros</a>
+        <a href="#contacto" class="mobile-nav-link flex min-h-[44px] items-center text-sm font-medium text-inkMuted hover:text-ink" data-i18n="nav.contact">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         HERO SECTION
+         Nota: Para reemplazar la imagen de fondo del hero, actualiza
+         el atributo src de #hero-bg-img por tu propia captura o arte.
+         ========================================================= -->
+    <section id="inicio" class="relative flex min-h-[calc(100svh-4rem)] max-h-[820px] items-center overflow-hidden border-b border-line">
+      <!-- Fondo visual 16:9 con scrim calibrado para legibilidad WCAG AA/AAA -->
+      <div class="absolute inset-0 media-frame" aria-hidden="true">
+        <img
+          id="hero-bg-img"
+          src="src/assets/images/hero_voracium_studio_1798289458797.jpg"
+          alt=""
+          referrerpolicy="no-referrer"
+          onerror="this.style.opacity='0'"
+          class="h-full w-full object-cover object-center opacity-75"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0b0d12] via-[#0b0d12]/88 to-[#0b0d12]/35"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0b0d12] via-transparent to-[#0b0d12]/40"></div>
+      </div>
+
+      <div class="relative z-10 mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
+        <div class="max-w-2xl">
+          <p class="mb-5 text-sm font-medium tracking-wide text-accent" data-i18n="hero.kicker">
+            Viña del Mar, Chile · Estudio independiente
+          </p>
+
+          <h1
+            class="text-balance font-display text-[clamp(2.35rem,4.8vw,4rem)] font-semibold leading-[1.08] tracking-tight text-ink"
+            data-i18n="hero.title"
+          >
+            Videojuegos, realidad virtual y software a medida.
+          </h1>
+
+          <p
+            class="mt-6 max-w-xl text-base leading-relaxed text-inkMuted sm:text-lg"
+            data-i18n="hero.subtitle"
+          >
+            Estudio independiente en Chile creando productos interactivos propios, simulación en tiempo real y soluciones tecnológicas bajo demanda.
+          </p>
+
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a
+              href="#juegos"
+              class="inline-flex min-h-[46px] items-center justify-center rounded-md bg-accent px-6 py-3 text-sm font-semibold text-[#0b0d12] transition-colors hover:bg-accentHover whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              data-i18n="hero.ctaPrimary"
+            >
+              Explorar proyectos
+            </a>
+            <a
+              href="#contacto"
+              class="inline-flex min-h-[46px] items-center justify-center rounded-md border border-lineStrong bg-surface/60 px-6 py-3 text-sm font-medium text-ink backdrop-blur-sm transition-colors hover:border-ink/40 hover:bg-surfaceHover whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              data-i18n="hero.ctaSecondary"
+            >
+              Cotizar un proyecto
+            </a>
+          </div>
+        </div>
+
+        <!-- Ecosistemas de publicación como tipografía sobria (sin pill badges) -->
+        <div class="mt-16 border-t border-line/80 pt-6">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium tracking-wide text-inkMuted">
+            <span data-i18n="hero.platformsLabel" class="text-inkDim">Ecosistemas:</span>
+            <span>Steam</span>
+            <span aria-hidden="true" class="text-inkDim">·</span>
+            <span>Meta Horizon Store</span>
+            <span aria-hidden="true" class="text-inkDim">·</span>
+            <span>Google Play</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 3: JUEGOS & VR (PRODUCTOS PROPIOS)
+         Nota: Reemplaza las rutas en <img src="..."> y los atributos
+         data-store-url / href cuando tengas las fichas oficiales.
+         ========================================================= -->
+    <section id="juegos" class="border-b border-line py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="reveal mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div class="max-w-2xl">
+            <h2 class="text-balance font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl" data-i18n="games.title">
+              Juegos y realidad virtual
+            </h2>
+            <p class="mt-3 text-base leading-relaxed text-inkMuted" data-i18n="games.subtitle">
+              Producciones originales diseñadas con foco en mecánicas táctiles, simulación física y rendimiento sólido.
+            </p>
+          </div>
+          <p class="text-xs font-medium text-inkDim whitespace-nowrap shrink-0" data-i18n="games.label">
+            Productos propios
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <!-- Tarjeta 1: Veldrak: Dark Revenant -->
+          <article class="project-card reveal flex flex-col overflow-hidden rounded-lg border border-line bg-surface transition-colors duration-200 hover:border-lineStrong">
+            <!-- Imagen oficial extraída de Steam (1232x706) + efecto franja/radial pixelado -->
+            <div class="media-frame aspect-video w-full overflow-hidden border-b border-line" data-pixel-fx data-pixel-phase="0" data-pixel-tint="168,85,247">
+              <img
+                src="src/assets/images/veldrak_616_2x.jpg"
+                alt="Veldrak: Dark Revenant — arte oficial de Steam"
+                referrerpolicy="no-referrer"
+                onerror="this.style.opacity='0'; this.nextElementSibling.classList.remove('hidden');"
+                class="h-full w-full object-cover object-center"
+              />
+              <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                <svg class="mb-3 h-8 w-8 text-inkDim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M14.5 17.5 3 6V3h3l11.5 11.5" /><path d="M13 19l6-6" /><path d="M16 16l4 4" /><path d="M19 21l2-2" />
+                </svg>
+                <span class="font-display text-lg font-medium text-ink">Veldrak: Dark Revenant</span>
+              </div>
+              <canvas class="pixel-fx-canvas pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
+            </div>
+
+            <div class="flex flex-1 flex-col p-6 sm:p-7">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-inkMuted">
+                <span>PC (Steam)</span>
+                <span aria-hidden="true" class="text-inkDim">·</span>
+                <span>Unreal Engine 5</span>
+                <span aria-hidden="true" class="text-inkDim">·</span>
+                <span data-i18n="games.veldrak.genre">Acción y combate</span>
+              </div>
+
+              <h3 class="mt-3 font-display text-2xl font-semibold tracking-tight text-ink">
+                Veldrak: Dark Revenant
+              </h3>
+
+              <p class="mt-3 flex-1 text-sm leading-relaxed text-inkMuted sm:text-[15px]" data-i18n="games.veldrak.desc">
+                Acción y combate en tercera persona desarrollado en Unreal Engine 5. Enfrentamientos metódicos, atmósfera oscura y escenarios detallados diseñados para PC.
+              </p>
+
+              <div class="mt-6 flex items-center justify-between border-t border-line pt-4">
+                <span class="text-xs text-inkDim" data-i18n="games.statusAvailable">Disponible</span>
+                <a
+                  href="https://store.steampowered.com/app/4219050/Veldrak_Dark_Revenant/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-accentHover whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                >
+                  <span data-i18n="games.veldrak.cta">Ver ficha en Steam</span>
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" /><path d="M8 7h9v9" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tarjeta 2: Cuidarium -->
+          <article class="project-card reveal flex flex-col overflow-hidden rounded-lg border border-line bg-surface transition-colors duration-200 hover:border-lineStrong">
+            <!-- Imagen oficial extraída de Meta Horizon Store (720x405) + efecto franja/radial pixelado -->
+            <div class="media-frame aspect-video w-full overflow-hidden border-b border-line" data-pixel-fx data-pixel-phase="2.2" data-pixel-tint="34,211,238">
+              <img
+                src="src/assets/images/cuidarium_meta.webp"
+                alt="Cuidarium — portada oficial en Meta Horizon Store"
+                referrerpolicy="no-referrer"
+                onerror="this.style.opacity='0'; this.nextElementSibling.classList.remove('hidden');"
+                class="h-full w-full object-cover object-center"
+              />
+              <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+                <svg class="mb-3 h-8 w-8 text-inkDim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" />
+                </svg>
+                <span class="font-display text-lg font-medium text-ink">Cuidarium</span>
+              </div>
+              <canvas class="pixel-fx-canvas pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
+            </div>
+
+            <div class="flex flex-1 flex-col p-6 sm:p-7">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-inkMuted">
+                <span>Meta Quest 3 (VR)</span>
+                <span aria-hidden="true" class="text-inkDim">·</span>
+                <span data-i18n="games.cuidarium.genre">Cuidado e incubación</span>
+              </div>
+
+              <h3 class="mt-3 font-display text-2xl font-semibold tracking-tight text-ink">
+                Cuidarium
+              </h3>
+
+              <p class="mt-3 flex-1 text-sm leading-relaxed text-inkMuted sm:text-[15px]" data-i18n="games.cuidarium.desc">
+                Experiencia de cuidado de criaturas e incubación en realidad virtual con interfaces diegéticas y mecánicas basadas en física, pensada para interacción directa en Meta Quest 3.
+              </p>
+
+              <div class="mt-6 flex items-center justify-between border-t border-line pt-4">
+                <span class="text-xs text-inkDim" data-i18n="games.statusAvailable">Disponible</span>
+                <a
+                  href="https://www.meta.com/es-mx/experiences/cuidarium/1386608587873642/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[36px] items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-accentHover whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                >
+                  <span data-i18n="games.cuidarium.cta">Ver en Meta Horizon Store</span>
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" /><path d="M8 7h9v9" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Tarjeta sutil horizontal para próximos proyectos en desarrollo -->
+        <div class="reveal mt-8 flex flex-col items-start justify-between gap-6 rounded-lg border border-dashed border-lineStrong bg-surfaceAlt px-6 py-6 sm:flex-row sm:items-center sm:px-7">
+          <div class="flex items-start gap-4">
+            <div class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-line bg-surface text-inkMuted" aria-hidden="true">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                <polyline points="2 17 12 22 22 17" />
+                <polyline points="2 12 12 17 22 12" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-medium text-ink" data-i18n="games.upcoming.title">
+                Próximos proyectos en desarrollo
+              </h3>
+              <p class="mt-1 max-w-xl text-sm text-inkMuted" data-i18n="games.upcoming.desc">
+                Prototipos internos en fase de exploración técnica para PC, realidad virtual y dispositivos móviles. Nuevos anuncios serán publicados oportunamente en este sitio.
+              </p>
+            </div>
+          </div>
+          <a
+            href="#contacto"
+            class="inline-flex min-h-[40px] items-center rounded-md border border-line bg-surface px-4 py-2 text-xs font-medium text-ink transition-colors hover:border-lineStrong hover:bg-surfaceHover whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            data-i18n="games.upcoming.cta"
+          >
+            Conversar sobre alianzas
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 4: APPS MÓVILES & UTILIDADES
+         ========================================================= -->
+    <section id="software" class="border-b border-line py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="reveal mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div class="max-w-2xl">
+            <h2 class="text-balance font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl" data-i18n="software.title">
+              Apps móviles y utilidades
+            </h2>
+            <p class="mt-3 text-base leading-relaxed text-inkMuted" data-i18n="software.subtitle">
+              Desarrollo nativo en Android y prototipos multiplataforma enfocados en usabilidad directa, rendimiento y publicación en Google Play.
+            </p>
+          </div>
+          <p class="text-xs font-medium text-inkDim whitespace-nowrap shrink-0" data-i18n="software.label">
+            Próximos lanzamientos
+          </p>
+        </div>
+
+        <!-- Tarjeta horizontal balanceada: Apps Móviles & Utilidades -->
+        <article class="project-card reveal grid grid-cols-1 overflow-hidden rounded-lg border border-line bg-surface transition-colors duration-200 hover:border-lineStrong lg:grid-cols-2 lg:items-stretch">
+          <!-- REEMPLAZAR IMAGEN: src/assets/images/tool_mobile_apps_... -->
+          <div class="media-frame aspect-video w-full overflow-hidden border-b border-line lg:aspect-auto lg:h-full lg:border-b-0 lg:border-r">
+            <img
+              src="src/assets/images/tool_mobile_apps_1798289463236.jpg"
+              alt="Aplicaciones móviles nativas Android con interfaces oscuras minimalistas"
+              referrerpolicy="no-referrer"
+              onerror="this.style.opacity='0'; this.nextElementSibling.classList.remove('hidden');"
+              class="h-full w-full object-cover object-center"
+            />
+            <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
+              <svg class="mb-3 h-8 w-8 text-inkDim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="6" y="2" width="12" height="20" rx="2" /><line x1="12" y1="18" x2="12.01" y2="18" />
+              </svg>
+              <span class="font-display text-lg font-medium text-ink" data-i18n="software.mobile.title">Apps Móviles &amp; Utilidades</span>
+            </div>
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-surface/90 to-transparent lg:hidden"></div>
+          </div>
+
+          <div class="flex flex-col justify-between p-6 sm:p-8 lg:p-10">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-inkMuted">
+                <span>Android</span>
+                <span aria-hidden="true" class="text-inkDim">·</span>
+                <span>Kotlin / Jetpack Compose</span>
+                <span aria-hidden="true" class="text-inkDim">·</span>
+                <span>Google Play</span>
+              </div>
+
+              <h3 class="mt-4 font-display text-2xl font-semibold tracking-tight text-ink sm:text-[28px]" data-i18n="software.mobile.title">
+                Apps Móviles &amp; Utilidades
+              </h3>
+
+              <p class="mt-4 text-sm leading-relaxed text-inkMuted sm:text-[15px]" data-i18n="software.mobile.desc">
+                Estamos desarrollando aplicaciones nativas en Android con Kotlin y Jetpack Compose y utilidades multiplataforma orientadas al uso cotidiano. Aún no contamos con títulos publicados en tienda; cuando estén disponibles, el enlace a Google Play será habilitado aquí.
+              </p>
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
+              <a
+                href="privacy.html"
+                class="text-xs font-medium text-inkMuted transition-colors hover:text-ink whitespace-nowrap shrink-0"
+                data-i18n="software.privacyLink"
+              >
+                Política de privacidad
+              </a>
+              <!-- HABILITAR CUANDO PUBLIQUES EN GOOGLE PLAY:
+                   Reemplaza este <button disabled> por un <a href="URL_DE_TU_APP" target="_blank" rel="noopener noreferrer"> -->
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                class="inline-flex min-h-[40px] cursor-not-allowed items-center gap-2 rounded-md border border-line bg-canvas/60 px-4 py-2 text-xs font-medium text-inkDim opacity-80 whitespace-nowrap shrink-0"
+              >
+                <span data-i18n="software.mobile.cta">Próximamente en Google Play</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 5: SERVICIOS & CONTRATACIÓN (SOFTWARE A MEDIDA)
+         Diseño editorial numerado con divisores finos (sin triadas cliché)
+         ========================================================= -->
+    <section id="servicios" class="border-b border-line bg-surfaceAlt py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <!-- Columna introductoria -->
+          <div class="reveal lg:col-span-5">
+            <h2 class="text-balance font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl" data-i18n="services.title">
+              Soluciones de software a medida
+            </h2>
+            <p class="mt-4 text-base leading-relaxed text-inkMuted" data-i18n="services.subtitle">
+              Además de nuestros productos propios, colaboramos con empresas, estudios y particulares que necesiten ingeniería interactiva o desarrollo de software con alcance claro y entrega verificable.
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href="#contacto"
+                data-select-service="cotizacion"
+                class="inline-flex min-h-[46px] items-center justify-center rounded-md bg-accent px-6 py-3 text-sm font-semibold text-[#0b0d12] transition-colors hover:bg-accentHover whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surfaceAlt"
+                data-i18n="services.cta"
+              >
+                Solicitar cotización / Agendar reunión
+              </a>
+              <a
+                href="mailto:contacto@voraciumstudios.cl?subject=Consulta%20de%20Proyecto%20-%20Voracium%20Studios%20SpA"
+                class="inline-flex min-h-[46px] items-center text-sm font-medium text-inkMuted transition-colors hover:text-ink whitespace-nowrap shrink-0"
+                data-i18n="services.mailto"
+              >
+                Escribir por correo
+              </a>
+            </div>
+          </div>
+
+          <!-- Columna lista editorial numerada -->
+          <div class="reveal lg:col-span-7">
+            <div class="divide-y divide-line border-y border-line">
+              <div class="py-7 first:pt-6 last:pb-6">
+                <div class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-6">
+                  <span class="font-mono text-sm tabular-nums text-accent shrink-0">01.</span>
+                  <div>
+                    <h3 class="font-display text-xl font-semibold tracking-tight text-ink" data-i18n="services.item1.title">
+                      Desarrollo de videojuegos y experiencias VR
+                    </h3>
+                    <p class="mt-2 text-sm leading-relaxed text-inkMuted sm:text-[15px]" data-i18n="services.item1.desc">
+                      Prototipos jugables, sistemas en Unreal Engine 5 y Unity 6, experiencias de realidad virtual para Meta Quest 3, mecánicas con física en tiempo real y optimización de rendimiento.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="py-7">
+                <div class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-6">
+                  <span class="font-mono text-sm tabular-nums text-accent shrink-0">02.</span>
+                  <div>
+                    <h3 class="font-display text-xl font-semibold tracking-tight text-ink" data-i18n="services.item2.title">
+                      Desarrollo de software y apps a medida
+                    </h3>
+                    <p class="mt-2 text-sm leading-relaxed text-inkMuted sm:text-[15px]" data-i18n="services.item2.desc">
+                      Aplicaciones Android nativas en Kotlin y Jetpack Compose, automatización de procesos operativos, herramientas internas y diseño de arquitectura de software mantenible.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="py-7">
+                <div class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-6">
+                  <span class="font-mono text-sm tabular-nums text-accent shrink-0">03.</span>
+                  <div>
+                    <h3 class="font-display text-xl font-semibold tracking-tight text-ink" data-i18n="services.item3.title">
+                      Consultoría técnica y prototipado
+                    </h3>
+                    <p class="mt-2 text-sm leading-relaxed text-inkMuted sm:text-[15px]" data-i18n="services.item3.desc">
+                      Soporte de ingeniería para proyectos interactivos existentes, simulación física personalizada, revisión técnica y validación temprana de producto mínimo viable (MVP).
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 6: SOBRE NOSOTROS (CREDIBILIDAD CORPORATIVA)
+         ========================================================= -->
+    <section id="nosotros" class="border-b border-line py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
+          <div class="reveal lg:col-span-6">
+            <h2 class="text-balance font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl" data-i18n="about.title">
+              Sobre Voracium Studios SpA
+            </h2>
+            <p class="mt-5 text-base leading-relaxed text-inkMuted" data-i18n="about.p1">
+              Voracium Studios SpA es un estudio independiente constituido en Viña del Mar, Chile, enfocado en ingeniería de software, simulación interactiva en tiempo real y publicación de productos digitales.
+            </p>
+            <p class="mt-4 text-base leading-relaxed text-inkMuted" data-i18n="about.p2">
+              Nuestro trabajo abarca tanto propiedad intelectual propia —videojuegos para PC, realidad virtual y aplicaciones móviles— como desarrollo técnico a medida para clientes que buscan precisión y ejecución directa.
+            </p>
+          </div>
+
+          <div class="reveal lg:col-span-6">
+            <dl class="divide-y divide-line border-y border-line text-sm">
+              <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-3 sm:gap-4">
+                <dt class="font-medium text-inkDim" data-i18n="about.meta.entityLabel">Entidad legal</dt>
+                <dd class="text-ink sm:col-span-2">Voracium Studios SpA</dd>
+              </div>
+              <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-3 sm:gap-4">
+                <dt class="font-medium text-inkDim" data-i18n="about.meta.locationLabel">Ubicación</dt>
+                <dd class="text-ink sm:col-span-2" data-i18n="about.meta.locationVal">Viña del Mar, Región de Valparaíso, Chile</dd>
+              </div>
+              <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-3 sm:gap-4">
+                <dt class="font-medium text-inkDim" data-i18n="about.meta.distributionLabel">Distribución</dt>
+                <dd class="text-inkMuted sm:col-span-2">Steam · Meta Horizon Store · Google Play</dd>
+              </div>
+              <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-3 sm:gap-4">
+                <dt class="font-medium text-inkDim" data-i18n="about.meta.stackLabel">Especialidad</dt>
+                <dd class="text-inkMuted sm:col-span-2">Unreal Engine 5 · C++ · Unity 6 · VR (Quest 3) · Kotlin</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 7: CONTACTO (DATOS D-U-N-S / GOOGLE PLAY CONSOLE)
+         ========================================================= -->
+    <section id="contacto" class="py-20 sm:py-24">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="reveal mb-12 max-w-2xl">
+          <h2 class="text-balance font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl" data-i18n="contact.title">
+            Contacto y datos corporativos
+          </h2>
+          <p class="mt-3 text-base leading-relaxed text-inkMuted" data-i18n="contact.subtitle">
+            Disponible para cotizaciones de proyectos a medida, consultoría técnica, consultas comerciales o verificación administrativa.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <!-- Datos legales y canales directos -->
+          <div class="reveal lg:col-span-5">
+            <dl class="divide-y divide-line border-y border-line text-sm">
+              <div class="py-5">
+                <dt class="text-xs font-medium text-inkDim" data-i18n="contact.legalNameLabel">Razón Social</dt>
+                <dd class="mt-1.5 text-base font-medium text-ink">Voracium Studios SpA</dd>
+              </div>
+
+              <div class="py-5">
+                <dt class="text-xs font-medium text-inkDim" data-i18n="contact.addressLabel">Dirección Comercial</dt>
+                <dd class="mt-1.5 leading-relaxed text-ink">
+                  Villanelo 180, Oficina 606<br />
+                  Viña del Mar, Región de Valparaíso, Chile
+                </dd>
+              </div>
+
+              <div class="py-5">
+                <dt class="text-xs font-medium text-inkDim" data-i18n="contact.emailLabel">Correo Electrónico</dt>
+                <dd class="mt-2 flex flex-col gap-3">
+                  <a
+                    href="mailto:contacto@voraciumstudios.cl"
+                    class="font-mono text-sm text-accent transition-colors hover:text-accentHover break-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                  >
+                    contacto@voraciumstudios.cl
+                  </a>
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <button
+                      type="button"
+                      id="copy-email-btn"
+                      data-email="contacto@voraciumstudios.cl"
+                      class="inline-flex min-h-[38px] items-center gap-2 rounded-md border border-lineStrong bg-surface px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:border-ink/40 hover:bg-surfaceHover whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    >
+                      <svg class="h-3.5 w-3.5 text-inkMuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                      </svg>
+                      <span id="copy-email-label" data-i18n="contact.copyEmail">Copiar correo</span>
+                    </button>
+                    <a
+                      href="mailto:contacto@voraciumstudios.cl"
+                      class="inline-flex min-h-[38px] items-center gap-2 rounded-md border border-line bg-transparent px-3.5 py-2 text-xs font-medium text-inkMuted transition-colors hover:border-lineStrong hover:text-ink whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      data-i18n="contact.openMail"
+                    >
+                      Abrir cliente de correo
+                    </a>
+                  </div>
+                </dd>
+              </div>
+
+              <div class="py-5">
+                <dt class="text-xs font-medium text-inkDim" data-i18n="contact.portfolioLabel">Portafolio Técnico</dt>
+                <dd class="mt-1.5">
+                  <a
+                    href="https://lagatty.github.io/Portfolio/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-accent break-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                  >
+                    <span>lagatty.github.io/Portfolio</span>
+                    <svg class="h-3.5 w-3.5 shrink-0 text-inkDim" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 17 17 7" /><path d="M8 7h9v9" />
+                    </svg>
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Formulario de cotización estático (genera correo estructurado sin backend) -->
+          <div class="reveal lg:col-span-7">
+            <form
+              id="contact-form"
+              novalidate
+              class="rounded-lg border border-line bg-surface p-6 sm:p-8"
+            >
+              <h3 class="font-display text-xl font-semibold text-ink" data-i18n="form.title">
+                Enviar mensaje o solicitud de cotización
+              </h3>
+              <p class="mt-1.5 text-sm text-inkMuted" data-i18n="form.note">
+                Al enviar, se preparará el mensaje listo para despachar en tu aplicación de correo.
+              </p>
+
+              <div class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="field-name" class="mb-1.5 block text-xs font-medium text-inkMuted" data-i18n="form.name">
+                    Nombre o empresa
+                  </label>
+                  <input
+                    id="field-name"
+                    name="name"
+                    type="text"
+                    required
+                    autocomplete="name"
+                    data-i18n-placeholder="form.namePh"
+                    placeholder="Ej. Carolina Soto / Estudio X"
+                    class="w-full min-h-[44px] rounded-md border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-inkDim transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                  />
+                </div>
+
+                <div>
+                  <label for="field-email" class="mb-1.5 block text-xs font-medium text-inkMuted" data-i18n="form.email">
+                    Correo electrónico
+                  </label>
+                  <input
+                    id="field-email"
+                    name="email"
+                    type="email"
+                    required
+                    autocomplete="email"
+                    data-i18n-placeholder="form.emailPh"
+                    placeholder="tu@correo.cl"
+                    class="w-full min-h-[44px] rounded-md border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-inkDim transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                  />
+                </div>
+              </div>
+
+              <div class="mt-5">
+                <label for="field-type" class="mb-1.5 block text-xs font-medium text-inkMuted" data-i18n="form.type">
+                  Área de interés
+                </label>
+                <select
+                  id="field-type"
+                  name="type"
+                  class="w-full min-h-[44px] rounded-md border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                >
+                  <option value="Desarrollo de videojuegos o VR" data-i18n="form.opt1">Desarrollo de videojuegos o VR</option>
+                  <option value="Software o app Android a medida" data-i18n="form.opt2">Software o app Android a medida</option>
+                  <option value="Consultoría técnica o prototipado" data-i18n="form.opt3">Consultoría técnica o prototipado</option>
+                  <option value="Consulta general / Prensa / Alianzas" data-i18n="form.opt4">Consulta general / Prensa / Alianzas</option>
+                </select>
+              </div>
+
+              <div class="mt-5">
+                <label for="field-message" class="mb-1.5 block text-xs font-medium text-inkMuted" data-i18n="form.message">
+                  Detalles del proyecto
+                </label>
+                <textarea
+                  id="field-message"
+                  name="message"
+                  rows="4"
+                  required
+                  data-i18n-placeholder="form.messagePh"
+                  placeholder="Cuéntanos brevemente objetivos, plataforma o plazos estimados."
+                  class="w-full rounded-md border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-inkDim transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+                ></textarea>
+              </div>
+
+              <!-- Error / confirmación inline -->
+              <p id="form-error" role="alert" class="mt-4 hidden text-sm text-amber-300"></p>
+              <div id="form-success" role="status" class="mt-4 hidden rounded-md border border-accent/30 bg-accent/10 p-4 text-sm text-ink">
+                <p id="form-success-text" class="font-medium"></p>
+                <div class="mt-3 flex flex-wrap gap-3">
+                  <a
+                    id="form-mailto-fallback"
+                    href="mailto:contacto@voraciumstudios.cl"
+                    class="inline-flex min-h-[36px] items-center rounded-md bg-accent px-4 py-1.5 text-xs font-semibold text-[#0b0d12] transition-colors hover:bg-accentHover whitespace-nowrap shrink-0"
+                    data-i18n="form.openAgain"
+                  >
+                    Abrir correo
+                  </a>
+                  <button
+                    type="button"
+                    id="form-copy-summary"
+                    class="inline-flex min-h-[36px] items-center rounded-md border border-lineStrong px-4 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-surfaceHover whitespace-nowrap shrink-0"
+                    data-i18n="form.copySummary"
+                  >
+                    Copiar mensaje
+                  </button>
+                </div>
+              </div>
+
+              <div class="mt-6 flex items-center justify-end">
+                <button
+                  type="submit"
+                  class="inline-flex min-h-[46px] w-full items-center justify-center rounded-md bg-accent px-6 py-3 text-sm font-semibold text-[#0b0d12] transition-colors hover:bg-accentHover sm:w-auto whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                  data-i18n="form.submit"
+                >
+                  Preparar correo de cotización
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="border-t border-line bg-surfaceAlt py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 sm:flex-row sm:items-center sm:px-8">
+      <div class="space-y-1">
+        <p class="text-sm text-inkMuted" data-i18n="footer.copy">
+          © 2026 Voracium Studios SpA. Todos los derechos reservados.
+        </p>
+        <p class="text-xs text-inkDim">
+          Viña del Mar, Región de Valparaíso, Chile
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+        <a
+          href="privacy.html"
+          class="font-medium text-inkMuted transition-colors hover:text-accent whitespace-nowrap shrink-0"
+          data-i18n="footer.privacy"
+        >
+          Política de Privacidad
+        </a>
+        <a
+          href="https://lagatty.github.io/Portfolio/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-inkMuted transition-colors hover:text-ink whitespace-nowrap shrink-0"
+          data-i18n="footer.portfolio"
+        >
+          Portafolio técnico
+        </a>
+        <a
+          href="mailto:contacto@voraciumstudios.cl"
+          class="text-inkMuted transition-colors hover:text-ink whitespace-nowrap shrink-0"
+        >
+          contacto@voraciumstudios.cl
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast accesible para avisos de copia o enlaces pendientes -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-md border border-lineStrong bg-surface px-4 py-2.5 text-sm font-medium text-ink opacity-0 shadow-lg transition-all duration-200"
+  ></div>
+
+  <!-- =========================================================
+       JAVASCRIPT VANILLA: i18n (ES/EN), menú móvil, animaciones
+       de scroll, copia al portapapeles y validación del formulario
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Diccionario de traducciones ES / EN
+      const translations = {
+        es: {
+          pageTitle: 'Voracium Studios SpA — Videojuegos, VR y Software a Medida',
+          'nav.games': 'Juegos',
+          'nav.software': 'Apps',
+          'nav.services': 'Servicios',
+          'nav.about': 'Nosotros',
+          'nav.contact': 'Contacto',
+          'hero.kicker': 'Viña del Mar, Chile · Estudio independiente',
+          'hero.title': 'Videojuegos, realidad virtual y software a medida.',
+          'hero.subtitle': 'Estudio independiente en Chile creando productos interactivos propios, simulación en tiempo real y soluciones tecnológicas bajo demanda.',
+          'hero.ctaPrimary': 'Explorar proyectos',
+          'hero.ctaSecondary': 'Cotizar un proyecto',
+          'hero.platformsLabel': 'Ecosistemas:',
+          'games.title': 'Juegos y realidad virtual',
+          'games.subtitle': 'Producciones originales diseñadas con foco en mecánicas táctiles, simulación física y rendimiento sólido.',
+          'games.label': 'Productos propios',
+          'games.statusAvailable': 'Disponible',
+          'games.veldrak.genre': 'Acción y combate',
+          'games.veldrak.desc': 'Acción y combate en tercera persona desarrollado en Unreal Engine 5. Enfrentamientos metódicos, atmósfera oscura y escenarios detallados diseñados para PC.',
+          'games.veldrak.cta': 'Ver ficha en Steam',
+          'games.cuidarium.genre': 'Cuidado e incubación',
+          'games.cuidarium.desc': 'Experiencia de cuidado de criaturas e incubación en realidad virtual con interfaces diegéticas y mecánicas basadas en física, pensada para interacción directa en Meta Quest 3.',
+          'games.cuidarium.cta': 'Ver en Meta Horizon Store',
+          'games.upcoming.title': 'Próximos proyectos en desarrollo',
+          'games.upcoming.desc': 'Prototipos internos en fase de exploración técnica para PC, realidad virtual y dispositivos móviles. Nuevos anuncios serán publicados oportunamente en este sitio.',
+          'games.upcoming.cta': 'Conversar sobre alianzas',
+          'software.title': 'Apps móviles y utilidades',
+          'software.subtitle': 'Desarrollo nativo en Android y prototipos multiplataforma enfocados en usabilidad directa, rendimiento y publicación en Google Play.',
+          'software.label': 'Próximos lanzamientos',
+          'software.mobile.title': 'Apps Móviles & Utilidades',
+          'software.mobile.desc': 'Estamos desarrollando aplicaciones nativas en Android con Kotlin y Jetpack Compose y utilidades multiplataforma orientadas al uso cotidiano. Aún no contamos con títulos publicados en tienda; cuando estén disponibles, el enlace a Google Play será habilitado aquí.',
+          'software.mobile.cta': 'Próximamente en Google Play',
+          'software.privacyLink': 'Política de privacidad',
+          'services.title': 'Soluciones de software a medida',
+          'services.subtitle': 'Además de nuestros productos propios, colaboramos con empresas, estudios y particulares que necesiten ingeniería interactiva o desarrollo de software con alcance claro y entrega verificable.',
+          'services.cta': 'Solicitar cotización / Agendar reunión',
+          'services.mailto': 'Escribir por correo',
+          'services.item1.title': 'Desarrollo de videojuegos y experiencias VR',
+          'services.item1.desc': 'Prototipos jugables, sistemas en Unreal Engine 5 y Unity 6, experiencias de realidad virtual para Meta Quest 3, mecánicas con física en tiempo real y optimización de rendimiento.',
+          'services.item2.title': 'Desarrollo de software y apps a medida',
+          'services.item2.desc': 'Aplicaciones Android nativas en Kotlin y Jetpack Compose, automatización de procesos operativos, herramientas internas y diseño de arquitectura de software mantenible.',
+          'services.item3.title': 'Consultoría técnica y prototipado',
+          'services.item3.desc': 'Soporte de ingeniería para proyectos interactivos existentes, simulación física personalizada, revisión técnica y validación temprana de producto mínimo viable (MVP).',
+          'about.title': 'Sobre Voracium Studios SpA',
+          'about.p1': 'Voracium Studios SpA es un estudio independiente constituido en Viña del Mar, Chile, enfocado en ingeniería de software, simulación interactiva en tiempo real y publicación de productos digitales.',
+          'about.p2': 'Nuestro trabajo abarca tanto propiedad intelectual propia —videojuegos para PC, realidad virtual y aplicaciones móviles— como desarrollo técnico a medida para clientes que buscan precisión y ejecución directa.',
+          'about.meta.entityLabel': 'Entidad legal',
+          'about.meta.locationLabel': 'Ubicación',
+          'about.meta.locationVal': 'Viña del Mar, Región de Valparaíso, Chile',
+          'about.meta.distributionLabel': 'Distribución',
+          'about.meta.stackLabel': 'Especialidad',
+          'contact.title': 'Contacto y datos corporativos',
+          'contact.subtitle': 'Disponible para cotizaciones de proyectos a medida, consultoría técnica, consultas comerciales o verificación administrativa.',
+          'contact.legalNameLabel': 'Razón Social',
+          'contact.addressLabel': 'Dirección Comercial',
+          'contact.emailLabel': 'Correo Electrónico',
+          'contact.copyEmail': 'Copiar correo',
+          'contact.emailCopied': 'Correo copiado',
+          'contact.openMail': 'Abrir cliente de correo',
+          'contact.portfolioLabel': 'Portafolio Técnico',
+          'form.title': 'Enviar mensaje o solicitud de cotización',
+          'form.note': 'Al enviar, se preparará el mensaje listo para despachar en tu aplicación de correo.',
+          'form.name': 'Nombre o empresa',
+          'form.namePh': 'Ej. Carolina Soto / Estudio X',
+          'form.email': 'Correo electrónico',
+          'form.emailPh': 'tu@correo.cl',
+          'form.type': 'Área de interés',
+          'form.opt1': 'Desarrollo de videojuegos o VR',
+          'form.opt2': 'Software o app Android a medida',
+          'form.opt3': 'Consultoría técnica o prototipado',
+          'form.opt4': 'Consulta general / Prensa / Alianzas',
+          'form.message': 'Detalles del proyecto',
+          'form.messagePh': 'Cuéntanos brevemente objetivos, plataforma o plazos estimados.',
+          'form.submit': 'Preparar correo de cotización',
+          'form.openAgain': 'Abrir correo',
+          'form.copySummary': 'Copiar mensaje',
+          'form.errName': 'Por favor ingresa tu nombre o empresa.',
+          'form.errEmail': 'Por favor ingresa un correo electrónico válido.',
+          'form.errMessage': 'Cuéntanos brevemente sobre tu proyecto o consulta.',
+          'form.success': 'Mensaje listo. Se intentó abrir tu cliente de correo hacia contacto@voraciumstudios.cl.',
+          'form.summaryCopied': 'Resumen copiado al portapapeles.',
+          'footer.copy': '© 2026 Voracium Studios SpA. Todos los derechos reservados.',
+          'footer.privacy': 'Política de Privacidad',
+          'footer.portfolio': 'Portafolio técnico',
+          'toast.copied': 'contacto@voraciumstudios.cl copiado al portapapeles.',
+        },
+        en: {
+          pageTitle: 'Voracium Studios SpA — Games, VR & Custom Software',
+          'nav.games': 'Games',
+          'nav.software': 'Apps',
+          'nav.services': 'Services',
+          'nav.about': 'About',
+          'nav.contact': 'Contact',
+          'hero.kicker': 'Viña del Mar, Chile · Independent Studio',
+          'hero.title': 'Video games, virtual reality, and custom software.',
+          'hero.subtitle': 'An independent studio in Chile crafting original interactive products, real-time simulations, and bespoke engineering solutions.',
+          'hero.ctaPrimary': 'Explore projects',
+          'hero.ctaSecondary': 'Request a quote',
+          'hero.platformsLabel': 'Ecosystems:',
+          'games.title': 'Games & virtual reality',
+          'games.subtitle': 'Original productions built around tactile mechanics, physical simulation, and dependable runtime performance.',
+          'games.label': 'Original products',
+          'games.statusAvailable': 'Available',
+          'games.veldrak.genre': 'Action & combat',
+          'games.veldrak.desc': 'Third-person action and combat developed in Unreal Engine 5. Methodical encounters, dark atmosphere, and detailed environments built for PC.',
+          'games.veldrak.cta': 'View on Steam',
+          'games.cuidarium.genre': 'Creature care & incubation',
+          'games.cuidarium.desc': 'A virtual reality creature care and incubation experience featuring diegetic interfaces and physics-driven mechanics built for direct interaction on Meta Quest 3.',
+          'games.cuidarium.cta': 'View on Meta Horizon Store',
+          'games.upcoming.title': 'Upcoming projects in development',
+          'games.upcoming.desc': 'Internal prototypes currently under technical exploration for PC, virtual reality, and mobile devices. Announcements will be shared here when ready.',
+          'games.upcoming.cta': 'Discuss partnerships',
+          'software.title': 'Mobile apps & utilities',
+          'software.subtitle': 'Native Android development and cross-platform prototypes focused on clean usability, performance, and Google Play publishing.',
+          'software.label': 'Upcoming releases',
+          'software.mobile.title': 'Mobile Apps & Utilities',
+          'software.mobile.desc': 'We are building native Android applications with Kotlin and Jetpack Compose as well as cross-platform utilities for everyday use. We do not have published store listings yet—the Google Play link will be enabled here once released.',
+          'software.mobile.cta': 'Coming soon on Google Play',
+          'software.privacyLink': 'Privacy policy',
+          'services.title': 'Custom software solutions',
+          'services.subtitle': 'Alongside our own titles, we partner with businesses, studios, and individuals needing interactive engineering or custom software with clear scope and verifiable delivery.',
+          'services.cta': 'Request a quote / Book a call',
+          'services.mailto': 'Send an email',
+          'services.item1.title': 'Game development & VR experiences',
+          'services.item1.desc': 'Playable prototypes, Unreal Engine 5 and Unity 6 systems, Meta Quest 3 virtual reality experiences, real-time physics mechanics, and performance optimization.',
+          'services.item2.title': 'Custom software & mobile apps',
+          'services.item2.desc': 'Native Android apps in Kotlin and Jetpack Compose, workflow automation, internal tooling, and maintainable software architecture.',
+          'services.item3.title': 'Technical consulting & prototyping',
+          'services.item3.desc': 'Engineering support for interactive projects, custom physical simulation, technical reviews, and early MVP validation.',
+          'about.title': 'About Voracium Studios SpA',
+          'about.p1': 'Voracium Studios SpA is an independent studio incorporated in Viña del Mar, Chile, focused on software engineering, real-time interactive simulation, and digital product publishing.',
+          'about.p2': 'Our work spans both original intellectual property—PC games, virtual reality, and mobile apps—and custom technical development for clients who value precision and direct execution.',
+          'about.meta.entityLabel': 'Legal entity',
+          'about.meta.locationLabel': 'Location',
+          'about.meta.locationVal': 'Viña del Mar, Valparaíso Region, Chile',
+          'about.meta.distributionLabel': 'Distribution',
+          'about.meta.stackLabel': 'Focus',
+          'contact.title': 'Contact & corporate details',
+          'contact.subtitle': 'Available for custom project quotes, technical consulting, commercial inquiries, or administrative verification.',
+          'contact.legalNameLabel': 'Legal Name',
+          'contact.addressLabel': 'Business Address',
+          'contact.emailLabel': 'Email Address',
+          'contact.copyEmail': 'Copy email',
+          'contact.emailCopied': 'Email copied',
+          'contact.openMail': 'Open mail client',
+          'contact.portfolioLabel': 'Technical Portfolio',
+          'form.title': 'Send a message or quote request',
+          'form.note': 'Submitting prepares a formatted message ready to send through your default email client.',
+          'form.name': 'Name or company',
+          'form.namePh': 'e.g. Alex Rivera / Studio X',
+          'form.email': 'Email address',
+          'form.emailPh': 'you@company.com',
+          'form.type': 'Area of interest',
+          'form.opt1': 'Game development or VR',
+          'form.opt2': 'Custom software or Android app',
+          'form.opt3': 'Technical consulting or prototyping',
+          'form.opt4': 'General inquiry / Press / Partnerships',
+          'form.message': 'Project details',
+          'form.messagePh': 'Briefly share your goals, target platform, or estimated timeline.',
+          'form.submit': 'Prepare quote email',
+          'form.openAgain': 'Open email',
+          'form.copySummary': 'Copy message',
+          'form.errName': 'Please enter your name or company.',
+          'form.errEmail': 'Please enter a valid email address.',
+          'form.errMessage': 'Please tell us briefly about your project or inquiry.',
+          'form.success': 'Message ready. Your email client should open addressed to contacto@voraciumstudios.cl.',
+          'form.summaryCopied': 'Message summary copied to clipboard.',
+          'footer.copy': '© 2026 Voracium Studios SpA. All rights reserved.',
+          'footer.privacy': 'Privacy Policy',
+          'footer.portfolio': 'Technical portfolio',
+          'toast.copied': 'contacto@voraciumstudios.cl copied to clipboard.',
+        },
+      };
+
+      let currentLang = 'es';
+      try {
+        const saved = localStorage.getItem('voracium_lang');
+        if (saved === 'en' || saved === 'es') currentLang = saved;
+      } catch (e) {
+        // localStorage no disponible
+      }
+
+      let toastTimer = null;
+      const toastEl = document.getElementById('toast');
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.remove('opacity-0', 'translate-y-4');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+          toastEl.classList.add('opacity-0', 'translate-y-4');
+        }, 3200);
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        const dict = translations[lang] || translations.es;
+        document.documentElement.lang = lang;
+        document.title = dict.pageTitle;
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (dict[key]) {
+            el.setAttribute('placeholder', dict[key]);
+          }
+        });
+
+        document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+          const isActive = btn.getAttribute('data-lang-btn') === lang;
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          if (isActive) {
+            btn.classList.add('bg-accent', 'text-[#0b0d12]');
+            btn.classList.remove('text-inkMuted', 'hover:text-ink');
+          } else {
+            btn.classList.remove('bg-accent', 'text-[#0b0d12]');
+            btn.classList.add('text-inkMuted', 'hover:text-ink');
+          }
+        });
+
+        try {
+          localStorage.setItem('voracium_lang', lang);
+        } catch (e) {
+          // ignore
+        }
+      }
+
+      // Inicializar botones de idioma
+      document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLanguage(btn.getAttribute('data-lang-btn'));
+        });
+      });
+      applyLanguage(currentLang);
+
+      // Menú móvil
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      function setMenuOpen(open) {
+        if (!menuBtn || !mobileMenu) return;
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileMenu.classList.toggle('hidden', !open);
+        iconOpen.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+      }
+
+      if (menuBtn) {
+        menuBtn.addEventListener('click', function () {
+          const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+          setMenuOpen(!isOpen);
+        });
+      }
+
+      document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMenuOpen(false);
+        });
+      });
+
+      // Animaciones suaves al hacer scroll (IntersectionObserver)
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+        );
+        revealEls.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+
+      // Función auxiliar para copiar texto de forma confiable
+      function copyText(text, onSuccess) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onSuccess).catch(function () {
+            fallbackCopy(text, onSuccess);
+          });
+        } else {
+          fallbackCopy(text, onSuccess);
+        }
+      }
+
+      function fallbackCopy(text, onSuccess) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          onSuccess();
+        } catch (e) {
+          // ignore
+        }
+        document.body.removeChild(textarea);
+      }
+
+      // Botón copiar correo
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copyLabel = document.getElementById('copy-email-label');
+      let copyResetTimer = null;
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', function () {
+          const email = copyBtn.getAttribute('data-email');
+          copyText(email, function () {
+            const dict = translations[currentLang];
+            copyLabel.textContent = dict['contact.emailCopied'];
+            showToast(dict['toast.copied']);
+            clearTimeout(copyResetTimer);
+            copyResetTimer = setTimeout(function () {
+              copyLabel.textContent = translations[currentLang]['contact.copyEmail'];
+            }, 2400);
+          });
+        });
+      }
+
+      // Feedback amigable para enlaces de tienda aún marcados con href="#"
+      document.querySelectorAll('[data-placeholder-link]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          if (link.getAttribute('href') === '#') {
+            e.preventDefault();
+            const key = 'toast.' + link.getAttribute('data-placeholder-link');
+            showToast(translations[currentLang][key] || 'Próximamente.');
+          }
+        });
+      });
+
+      // Formulario de cotización con validación cliente y apertura mailto:
+      const form = document.getElementById('contact-form');
+      const formError = document.getElementById('form-error');
+      const formSuccess = document.getElementById('form-success');
+      const formSuccessText = document.getElementById('form-success-text');
+      const mailtoFallback = document.getElementById('form-mailto-fallback');
+      const copySummaryBtn = document.getElementById('form-copy-summary');
+      let lastSummaryText = '';
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const dict = translations[currentLang];
+          const name = document.getElementById('field-name').value.trim();
+          const email = document.getElementById('field-email').value.trim();
+          const typeSelect = document.getElementById('field-type');
+          const typeText = typeSelect.options[typeSelect.selectedIndex].text;
+          const message = document.getElementById('field-message').value.trim();
+
+          formError.classList.add('hidden');
+          formSuccess.classList.add('hidden');
+
+          if (!name) {
+            formError.textContent = dict['form.errName'];
+            formError.classList.remove('hidden');
+            document.getElementById('field-name').focus();
+            return;
+          }
+
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            formError.textContent = dict['form.errEmail'];
+            formError.classList.remove('hidden');
+            document.getElementById('field-email').focus();
+            return;
+          }
+
+          if (message.length < 5) {
+            formError.textContent = dict['form.errMessage'];
+            formError.classList.remove('hidden');
+            document.getElementById('field-message').focus();
+            return;
+          }
+
+          const subject = '[' + typeText + '] ' + name + ' — Voracium Studios SpA';
+          const bodyLines = [
+            (currentLang === 'en' ? 'Name / Company: ' : 'Nombre / Empresa: ') + name,
+            (currentLang === 'en' ? 'Reply Email: ' : 'Correo de contacto: ') + email,
+            (currentLang === 'en' ? 'Area: ' : 'Área de interés: ') + typeText,
+            '',
+            message,
+          ];
+          lastSummaryText = bodyLines.join('\n');
+
+          const mailtoUrl =
+            'mailto:contacto@voraciumstudios.cl?subject=' +
+            encodeURIComponent(subject) +
+            '&body=' +
+            encodeURIComponent(lastSummaryText);
+
+          mailtoFallback.setAttribute('href', mailtoUrl);
+          formSuccessText.textContent = dict['form.success'];
+          formSuccess.classList.remove('hidden');
+
+          window.location.href = mailtoUrl;
+        });
+      }
+
+      if (copySummaryBtn) {
+        copySummaryBtn.addEventListener('click', function () {
+          if (!lastSummaryText) return;
+          copyText(lastSummaryText, function () {
+            showToast(translations[currentLang]['form.summaryCopied']);
+          });
+        });
+      }
+
+      // =========================================================
+      // EFECTO PIXELADO: Franja en gradiente pivoteando de lado a
+      // lado (idle) + Lente radial que sigue al puntero (hover)
+      // =========================================================
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // Bloques ~70% más pequeños que [5, 10, 17, 25]
+      const BLOCK_SIZES = [2, 3, 5, 8];
+      const TIER_SPREAD = [1.0, 0.72, 0.46, 0.25];
+      const TIER_ALPHA = [0.78, 0.92, 1.0, 1.0];
+
+      function initPixelEffect(frame) {
+        const img = frame.querySelector('img');
+        const canvas = frame.querySelector('.pixel-fx-canvas');
+        if (!img || !canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const phase = parseFloat(frame.getAttribute('data-pixel-phase') || '0') || 0;
+        const tintRgb = frame.getAttribute('data-pixel-tint') || '';
+        const scratch = document.createElement('canvas');
+        const scratchCtx = scratch.getContext('2d');
+        if (!scratchCtx) return;
+
+        let W = 0;
+        let H = 0;
+        let tiers = [];
+        let ready = false;
+        let isHover = false;
+        let isVisible = true;
+        let hoverMix = 0;
+        let px = 0;
+        let py = 0;
+        let tx = 0;
+        let ty = 0;
+        let rafId = null;
+
+        // Dibuja la imagen usando el mismo recorte object-cover center que <img>
+        function buildTiers() {
+          if (!img.complete || img.naturalWidth === 0) return;
+          const rect = frame.getBoundingClientRect();
+          const nextW = Math.max(1, Math.round(rect.width));
+          const nextH = Math.max(1, Math.round(rect.height));
+          if (nextW === W && nextH === H && tiers.length === BLOCK_SIZES.length) return;
+
+          W = nextW;
+          H = nextH;
+          canvas.width = W;
+          canvas.height = H;
+          scratch.width = W;
+          scratch.height = H;
+
+          const imgRatio = img.naturalWidth / img.naturalHeight;
+          const boxRatio = W / H;
+          let sx = 0;
+          let sy = 0;
+          let sw = img.naturalWidth;
+          let sh = img.naturalHeight;
+
+          if (imgRatio > boxRatio) {
+            sw = img.naturalHeight * boxRatio;
+            sx = (img.naturalWidth - sw) * 0.5;
+          } else {
+            sh = img.naturalWidth / boxRatio;
+            sy = (img.naturalHeight - sh) * 0.5;
+          }
+
+          tiers = BLOCK_SIZES.map(function (block) {
+            const tiny = document.createElement('canvas');
+            const tw = Math.max(1, Math.round(W / block));
+            const th = Math.max(1, Math.round(H / block));
+            tiny.width = tw;
+            tiny.height = th;
+            const tCtx = tiny.getContext('2d');
+            tCtx.imageSmoothingEnabled = true;
+            tCtx.imageSmoothingQuality = 'high';
+            tCtx.drawImage(img, sx, sy, sw, sh, 0, 0, tw, th);
+
+            const full = document.createElement('canvas');
+            full.width = W;
+            full.height = H;
+            const fCtx = full.getContext('2d');
+            fCtx.imageSmoothingEnabled = false;
+            fCtx.drawImage(tiny, 0, 0, tw, th, 0, 0, W, H);
+            return full;
+          });
+
+          if (!isHover && px === 0 && py === 0) {
+            px = tx = W * 0.5;
+            py = ty = H * 0.5;
+          }
+          ready = true;
+        }
+
+        function drawMaskedTier(tierCanvas, makeGradient, alpha, compositeOp) {
+          scratchCtx.globalCompositeOperation = 'source-over';
+          scratchCtx.clearRect(0, 0, W, H);
+          scratchCtx.drawImage(tierCanvas, 0, 0);
+          scratchCtx.globalCompositeOperation = 'destination-in';
+          scratchCtx.fillStyle = makeGradient();
+          scratchCtx.fillRect(0, 0, W, H);
+          scratchCtx.globalCompositeOperation = 'source-over';
+
+          ctx.save();
+          ctx.globalCompositeOperation = compositeOp || 'source-over';
+          ctx.globalAlpha = alpha;
+          ctx.drawImage(scratch, 0, 0);
+          ctx.restore();
+        }
+
+        function render(now) {
+          rafId = null;
+          if (!ready) {
+            buildTiers();
+          }
+          if (!ready || !isVisible) return;
+
+          // Transición suave entre franja pivoteante y radial del puntero
+          const targetMix = isHover ? 1 : 0;
+          hoverMix += (targetMix - hoverMix) * 0.14;
+          if (Math.abs(targetMix - hoverMix) < 0.005) hoverMix = targetMix;
+
+          // Seguimiento preciso y fluido del puntero
+          px += (tx - px) * 0.38;
+          py += (ty - py) * 0.38;
+
+          ctx.clearRect(0, 0, W, H);
+
+          // Pulso/parpadeo sutil para el tinte cromático de la franja y el radial
+          const tSec = now * 0.001;
+          const rawPulse = 0.65 * Math.sin(tSec * 4.2 + phase) + 0.35 * Math.sin(tSec * 9.3 + phase * 1.7);
+          const tintPulse = reducedMotion ? 0.55 : 0.42 + 0.58 * (0.5 + 0.5 * rawPulse);
+
+          // 1) Franja vertical pivoteando de lado a lado (estado base)
+          const bandAlpha = 1 - hoverMix;
+          if (bandAlpha > 0.01 && !reducedMotion) {
+            const wave = 0.5 - 0.5 * Math.cos(tSec * 0.78 + phase);
+            const bandCenter = W * (0.08 + wave * 0.84);
+            const baseHalf = Math.max(58, W * 0.21);
+
+            const makeBandGrad = function (half) {
+              return function () {
+                const grad = scratchCtx.createLinearGradient(
+                  bandCenter - half, 0,
+                  bandCenter + half, 0
+                );
+                grad.addColorStop(0, 'rgba(0,0,0,0)');
+                grad.addColorStop(0.32, 'rgba(0,0,0,0.82)');
+                grad.addColorStop(0.5, 'rgba(0,0,0,1)');
+                grad.addColorStop(0.68, 'rgba(0,0,0,0.82)');
+                grad.addColorStop(1, 'rgba(0,0,0,0)');
+                return grad;
+              };
+            };
+
+            for (let i = 0; i < tiers.length; i++) {
+              const half = baseHalf * TIER_SPREAD[i];
+              drawMaskedTier(tiers[i], makeBandGrad(half), bandAlpha * TIER_ALPHA[i], 'source-over');
+            }
+
+            // Aumento de exposición en gradiente (más fuerte al centro, se desvanece a los bordes)
+            drawMaskedTier(tiers[1], makeBandGrad(baseHalf), bandAlpha * 0.30, 'screen');
+            drawMaskedTier(tiers[3], makeBandGrad(baseHalf * 0.45), bandAlpha * 0.48, 'screen');
+
+            // Tinte cromático parpadeante sutil (morado en Veldrak, celeste calipso en Cuidarium)
+            if (tintRgb) {
+              const tintHalf = baseHalf * 0.85;
+              const tintAlpha = bandAlpha * tintPulse * 0.30;
+              const tintGrad = ctx.createLinearGradient(bandCenter - tintHalf, 0, bandCenter + tintHalf, 0);
+              tintGrad.addColorStop(0, 'rgba(' + tintRgb + ',0)');
+              tintGrad.addColorStop(0.32, 'rgba(' + tintRgb + ',' + (tintAlpha * 0.55).toFixed(3) + ')');
+              tintGrad.addColorStop(0.5, 'rgba(' + tintRgb + ',' + tintAlpha.toFixed(3) + ')');
+              tintGrad.addColorStop(0.68, 'rgba(' + tintRgb + ',' + (tintAlpha * 0.55).toFixed(3) + ')');
+              tintGrad.addColorStop(1, 'rgba(' + tintRgb + ',0)');
+              ctx.save();
+              ctx.globalCompositeOperation = 'screen';
+              ctx.fillStyle = tintGrad;
+              ctx.fillRect(0, 0, W, H);
+              ctx.restore();
+            }
+          }
+
+          // 2) Radial de pixelado y exposición centrado exactamente en el puntero (hover)
+          if (hoverMix > 0.01) {
+            const maxR = Math.max(105, Math.min(W, H) * 0.52);
+
+            const makeRadialGrad = function (r) {
+              return function () {
+                const grad = scratchCtx.createRadialGradient(px, py, 0, px, py, r);
+                grad.addColorStop(0, 'rgba(0,0,0,1)');
+                grad.addColorStop(0.34, 'rgba(0,0,0,0.9)');
+                grad.addColorStop(0.7, 'rgba(0,0,0,0.42)');
+                grad.addColorStop(1, 'rgba(0,0,0,0)');
+                return grad;
+              };
+            };
+
+            for (let i = 0; i < tiers.length; i++) {
+              const r = maxR * TIER_SPREAD[i];
+              drawMaskedTier(tiers[i], makeRadialGrad(r), hoverMix * TIER_ALPHA[i], 'source-over');
+            }
+
+            // Aumento de exposición radial en gradiente hacia el puntero
+            drawMaskedTier(tiers[1], makeRadialGrad(maxR), hoverMix * 0.32, 'screen');
+            drawMaskedTier(tiers[3], makeRadialGrad(maxR * 0.48), hoverMix * 0.52, 'screen');
+
+            // Tinte cromático radial parpadeante sutil centrado en el puntero
+            if (tintRgb) {
+              const tintR = maxR * 0.92;
+              const tintAlpha = hoverMix * tintPulse * 0.32;
+              const tintGrad = ctx.createRadialGradient(px, py, 0, px, py, tintR);
+              tintGrad.addColorStop(0, 'rgba(' + tintRgb + ',' + tintAlpha.toFixed(3) + ')');
+              tintGrad.addColorStop(0.42, 'rgba(' + tintRgb + ',' + (tintAlpha * 0.58).toFixed(3) + ')');
+              tintGrad.addColorStop(1, 'rgba(' + tintRgb + ',0)');
+              ctx.save();
+              ctx.globalCompositeOperation = 'screen';
+              ctx.fillStyle = tintGrad;
+              ctx.fillRect(0, 0, W, H);
+              ctx.restore();
+            }
+          }
+
+          const needsNext = !reducedMotion || hoverMix > 0.005 || Math.abs(targetMix - hoverMix) > 0.005;
+          if (isVisible && needsNext) {
+            rafId = requestAnimationFrame(render);
+          }
+        }
+
+        function schedule() {
+          if (rafId === null && isVisible) {
+            rafId = requestAnimationFrame(render);
+          }
+        }
+
+        function updatePointer(e) {
+          const rect = frame.getBoundingClientRect();
+          tx = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+          ty = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+        }
+
+        frame.addEventListener('pointerenter', function (e) {
+          updatePointer(e);
+          px = tx;
+          py = ty;
+          isHover = true;
+          schedule();
+        });
+
+        frame.addEventListener('pointermove', function (e) {
+          updatePointer(e);
+          if (!isHover) isHover = true;
+          schedule();
+        });
+
+        frame.addEventListener('pointerleave', function () {
+          isHover = false;
+          schedule();
+        });
+
+        img.addEventListener('load', function () {
+          buildTiers();
+          schedule();
+        });
+
+        img.addEventListener('error', function () {
+          canvas.classList.add('hidden');
+        });
+
+        if ('ResizeObserver' in window) {
+          new ResizeObserver(function () {
+            buildTiers();
+            schedule();
+          }).observe(frame);
+        } else {
+          window.addEventListener('resize', function () {
+            buildTiers();
+            schedule();
+          });
+        }
+
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(
+            function (entries) {
+              isVisible = entries[0].isIntersecting;
+              if (isVisible) schedule();
+            },
+            { threshold: 0.05 }
+          ).observe(frame);
+        }
+
+        buildTiers();
+        schedule();
+      }
+
+      document.querySelectorAll('[data-pixel-fx]').forEach(initPixelEffect);
+    })();
+  </script>
+</body>
+</html>
