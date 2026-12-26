@@ -1369,8 +1369,9 @@
       // lado (idle) + Lente radial que sigue al puntero (hover)
       // =========================================================
       const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      // Bloques ~70% más pequeños que [5, 10, 17, 25]
+      // Bloques ~70% más pequeños que [5, 10, 17, 25], y su versión 50% más pequeña para el parpadeo
       const BLOCK_SIZES = [2, 3, 5, 8];
+      const BLOCK_SIZES_SMALL = [1, 1.5, 2.5, 4];
       const TIER_SPREAD = [1.0, 0.72, 0.46, 0.25];
       const TIER_ALPHA = [0.78, 0.92, 1.0, 1.0];
 
@@ -1390,6 +1391,7 @@
         let W = 0;
         let H = 0;
         let tiers = [];
+        let tiersSmall = [];
         let ready = false;
         let isHover = false;
         let isVisible = true;
@@ -1399,6 +1401,28 @@
         let tx = 0;
         let ty = 0;
         let rafId = null;
+
+        function buildTierSet(blockList, sx, sy, sw, sh) {
+          return blockList.map(function (block) {
+            const tiny = document.createElement('canvas');
+            const tw = Math.max(1, Math.round(W / block));
+            const th = Math.max(1, Math.round(H / block));
+            tiny.width = tw;
+            tiny.height = th;
+            const tCtx = tiny.getContext('2d');
+            tCtx.imageSmoothingEnabled = true;
+            tCtx.imageSmoothingQuality = 'high';
+            tCtx.drawImage(img, sx, sy, sw, sh, 0, 0, tw, th);
+
+            const full = document.createElement('canvas');
+            full.width = W;
+            full.height = H;
+            const fCtx = full.getContext('2d');
+            fCtx.imageSmoothingEnabled = false;
+            fCtx.drawImage(tiny, 0, 0, tw, th, 0, 0, W, H);
+            return full;
+          });
+        }
 
         // Dibuja la imagen usando el mismo recorte object-cover center que <img>
         function buildTiers() {
@@ -1430,25 +1454,8 @@
             sy = (img.naturalHeight - sh) * 0.5;
           }
 
-          tiers = BLOCK_SIZES.map(function (block) {
-            const tiny = document.createElement('canvas');
-            const tw = Math.max(1, Math.round(W / block));
-            const th = Math.max(1, Math.round(H / block));
-            tiny.width = tw;
-            tiny.height = th;
-            const tCtx = tiny.getContext('2d');
-            tCtx.imageSmoothingEnabled = true;
-            tCtx.imageSmoothingQuality = 'high';
-            tCtx.drawImage(img, sx, sy, sw, sh, 0, 0, tw, th);
-
-            const full = document.createElement('canvas');
-            full.width = W;
-            full.height = H;
-            const fCtx = full.getContext('2d');
-            fCtx.imageSmoothingEnabled = false;
-            fCtx.drawImage(tiny, 0, 0, tw, th, 0, 0, W, H);
-            return full;
-          });
+          tiers = buildTierSet(BLOCK_SIZES, sx, sy, sw, sh);
+          tiersSmall = buildTierSet(BLOCK_SIZES_SMALL, sx, sy, sw, sh);
 
           if (!isHover && px === 0 && py === 0) {
             px = tx = W * 0.5;
@@ -1457,10 +1464,21 @@
           ready = true;
         }
 
-        function drawMaskedTier(tierCanvas, makeGradient, alpha, compositeOp) {
+        function drawMaskedTier(idx, makeGradient, alpha, compositeOp, sizeMix) {
           scratchCtx.globalCompositeOperation = 'source-over';
+          scratchCtx.globalAlpha = 1;
           scratchCtx.clearRect(0, 0, W, H);
-          scratchCtx.drawImage(tierCanvas, 0, 0);
+
+          if (sizeMix < 0.99) {
+            scratchCtx.globalAlpha = 1;
+            scratchCtx.drawImage(tiersSmall[idx], 0, 0);
+          }
+          if (sizeMix > 0.01) {
+            scratchCtx.globalAlpha = sizeMix;
+            scratchCtx.drawImage(tiers[idx], 0, 0);
+          }
+
+          scratchCtx.globalAlpha = 1;
           scratchCtx.globalCompositeOperation = 'destination-in';
           scratchCtx.fillStyle = makeGradient();
           scratchCtx.fillRect(0, 0, W, H);
@@ -1491,10 +1509,12 @@
 
           ctx.clearRect(0, 0, W, H);
 
-          // Pulso/parpadeo sutil para el tinte cromático de la franja y el radial
+          // Pulso sincronizado para tinte cromático y tamaño de píxel (normal <-> 50% más pequeño)
           const tSec = now * 0.001;
           const rawPulse = 0.65 * Math.sin(tSec * 4.2 + phase) + 0.35 * Math.sin(tSec * 9.3 + phase * 1.7);
-          const tintPulse = reducedMotion ? 0.55 : 0.42 + 0.58 * (0.5 + 0.5 * rawPulse);
+          const pulseNorm = reducedMotion ? 1 : 0.5 + 0.5 * rawPulse;
+          const tintPulse = reducedMotion ? 0.55 : 0.42 + 0.58 * pulseNorm;
+          const sizeMix = Math.max(0, Math.min(1, pulseNorm));
 
           // 1) Franja vertical pivoteando de lado a lado (estado base)
           const bandAlpha = 1 - hoverMix;
@@ -1520,12 +1540,12 @@
 
             for (let i = 0; i < tiers.length; i++) {
               const half = baseHalf * TIER_SPREAD[i];
-              drawMaskedTier(tiers[i], makeBandGrad(half), bandAlpha * TIER_ALPHA[i], 'source-over');
+              drawMaskedTier(i, makeBandGrad(half), bandAlpha * TIER_ALPHA[i], 'source-over', sizeMix);
             }
 
             // Aumento de exposición en gradiente (más fuerte al centro, se desvanece a los bordes)
-            drawMaskedTier(tiers[1], makeBandGrad(baseHalf), bandAlpha * 0.30, 'screen');
-            drawMaskedTier(tiers[3], makeBandGrad(baseHalf * 0.45), bandAlpha * 0.48, 'screen');
+            drawMaskedTier(1, makeBandGrad(baseHalf), bandAlpha * 0.30, 'screen', sizeMix);
+            drawMaskedTier(3, makeBandGrad(baseHalf * 0.45), bandAlpha * 0.48, 'screen', sizeMix);
 
             // Tinte cromático parpadeante sutil (morado en Veldrak, celeste calipso en Cuidarium)
             if (tintRgb) {
@@ -1562,12 +1582,12 @@
 
             for (let i = 0; i < tiers.length; i++) {
               const r = maxR * TIER_SPREAD[i];
-              drawMaskedTier(tiers[i], makeRadialGrad(r), hoverMix * TIER_ALPHA[i], 'source-over');
+              drawMaskedTier(i, makeRadialGrad(r), hoverMix * TIER_ALPHA[i], 'source-over', sizeMix);
             }
 
             // Aumento de exposición radial en gradiente hacia el puntero
-            drawMaskedTier(tiers[1], makeRadialGrad(maxR), hoverMix * 0.32, 'screen');
-            drawMaskedTier(tiers[3], makeRadialGrad(maxR * 0.48), hoverMix * 0.52, 'screen');
+            drawMaskedTier(1, makeRadialGrad(maxR), hoverMix * 0.32, 'screen', sizeMix);
+            drawMaskedTier(3, makeRadialGrad(maxR * 0.48), hoverMix * 0.52, 'screen', sizeMix);
 
             // Tinte cromático radial parpadeante sutil centrado en el puntero
             if (tintRgb) {
