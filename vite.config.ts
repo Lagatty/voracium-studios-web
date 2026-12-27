@@ -29,6 +29,10 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(privacySrc)) {
             fs.copyFileSync(privacySrc, path.resolve(distDir, 'privacy.html'));
           }
+          const appAdsSrc = path.resolve(__dirname, 'app-ads.txt');
+          if (fs.existsSync(distDir) && fs.existsSync(appAdsSrc)) {
+            fs.copyFileSync(appAdsSrc, path.resolve(distDir, 'app-ads.txt'));
+          }
         },
       },
     ],
